@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài tập ôn tập Toán 10 (Bài 7 – Bài 14)</title>
+<style>
+:root{--navy:#163a6b;--blue:#2563a8;--pale:#eaf2fd;--line:#d6e3f3;--ink:#1e293b;--muted:#58697e;--bg:#f3f7fd;--good-bg:#e7f7ee;--good:#166534;--bad-bg:#fef2f2;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#173f78,#3679c7);color:#fff;padding:34px 18px;text-align:center}
+.top-bar{max-width:1020px;margin:0 auto 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back-btn{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35)}
+.back-btn:hover{background:rgba(255,255,255,0.28)}
+header h1{margin:6px 0;font-size:clamp(24px,4vw,34px)}
+header p{margin:0;color:#e8f1ff}
+main{max-width:1020px;margin:22px auto;padding:0 16px 50px}
+.toolbar{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 8px 22px rgba(22,58,107,0.08);margin-bottom:18px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--line);background:#f7faff;color:var(--navy);padding:7px 13px;border-radius:999px;font-weight:700;font-size:13.5px;cursor:pointer}
+.filter-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button.act{border:0;border-radius:9px;padding:8px 14px;font-weight:700;font-size:13.5px;cursor:pointer}
+.primary{background:var(--blue);color:#fff}
+.primary:hover{background:var(--navy)}
+.secondary{background:#e3edf9;color:var(--navy)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px rgba(22,58,107,0.05)}
+h2.sec{color:var(--navy);margin:0 0 14px;font-size:21px;border-bottom:2px solid var(--pale);padding-bottom:8px}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:16px;margin:13px 0;background:#fcfdff}
+.qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.badge{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--blue);background:var(--pale);padding:3px 9px;border-radius:999px}
+.mini-check{border:1px solid #b5ceee;background:#fff;color:var(--navy);padding:4px 10px;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer}
+.mini-check:hover{background:var(--pale)}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--navy)}
+.option{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent}
+.option:hover{background:#eff5fd}
+.option input{margin-top:4px;accent-color:var(--blue);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin:7px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfchoices{display:flex;gap:18px;margin-top:6px}
+.tfchoices label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfchoices input{accent-color:var(--blue)}
+.fb{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.fb.show{display:block}
+.fb.good{background:var(--good-bg);color:var(--good)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+#summary{display:none;background:var(--pale);border:1px solid #9cc0eb;color:var(--navy);padding:16px 18px;border-radius:14px;margin-bottom:18px;font-weight:700;font-size:16.5px}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_10.html">← Về trang chủ</a>
+    <a class="back-btn" href="Kiem_tra_thu_Toan_10_De_1.html">Sang Đề thi thử 1 →</a>
+  </div>
+  <h1>BÀI TẬP ÔN TẬP TOÁN 10 (BÀI 7 – BÀI 14)</h1>
+  <p>Tổng hợp Chương IV (Vectơ) &amp; Chương V (Thống kê) • 24 câu Trắc nghiệm + 6 câu Đúng/Sai</p>
+</header>
+
+<main>
+  <div class="toolbar">
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">Tất cả (Bài 7–14)</button>
+      <button class="filter-btn" onclick="setFilter('c4', this)">Chương IV: Vectơ (Bài 7–11)</button>
+      <button class="filter-btn" onclick="setFilter('c5', this)">Chương V: Thống kê (Bài 12–14)</button>
+    </div>
+    <div class="actions">
+      <button class="act primary" onclick="checkAll()">Chấm toàn bộ</button>
+      <button class="act secondary" onclick="shuffleQuestions()">Xáo câu hỏi</button>
+      <button class="act secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+  </div>
+
+  <div id="summary"></div>
+
+  <section class="panel">
+    <h2 class="sec">Phần I. Trắc nghiệm nhiều lựa chọn (<span id="mcCount"></span> câu)</h2>
+    <div id="mcList"></div>
+  </section>
+
+  <section class="panel">
+    <h2 class="sec">Phần II. Trắc nghiệm Đúng / Sai (<span id="tfCount"></span> câu)</h2>
+    <div id="tfList"></div>
+  </section>
+
+  <footer>Ôn tập kiến thức Toán 10 (Bài 7 – Bài 14) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</main>
+
+<script>
+let MC = [{"g": "c4", "lesson": "Bài 7", "q": "Từ 5 điểm phân biệt A, B, C, D, E có thể lập được bao nhiêu vectơ khác vectơ-không có điểm đầu và điểm cuối là các điểm đã cho?", "opts": ["10.", "20.", "25.", "15."], "k": 1, "why": "Số vectơ khác 0 tạo từ n = 5 điểm phân biệt là n(n - 1) = 5 × 4 = 20."}, {"g": "c4", "lesson": "Bài 7", "q": "Cho lục giác đều ABCDEF tâm O. Số vectơ khác vectơ-không cùng phương với vectơ OA có điểm đầu và điểm cuối là đỉnh của lục giác là bao nhiêu?", "opts": ["2.", "4.", "6.", "8."], "k": 2, "why": "Các vectơ nối 2 đỉnh lục giác cùng phương OA gồm: BC, CB, AD, DA, EF, FE (tổng cộng 6 vectơ)."}, {"g": "c4", "lesson": "Bài 8", "q": "Cho 4 điểm bất kì A, B, C, D. Đẳng thức vectơ nào sau đây luôn đúng?", "opts": ["AB + CD = AC + BD.", "AB + BC + CD = AD.", "AB - AC = BC.", "AB + AD = BD."], "k": 1, "why": "Theo quy tắc ba điểm nối tiếp: AB + BC + CD = AC + CD = AD."}, {"g": "c4", "lesson": "Bài 8", "q": "Cho hình bình hành ABCD tâm O. Tổng vectơ OA + OB + OC + OD bằng vectơ nào?", "opts": ["AB.", "AC.", "0.", "2AC."], "k": 2, "why": "O là trung điểm của cả AC và BD nên OA + OC = 0 và OB + OD = 0 ⇒ tổng bằng 0."}, {"g": "c4", "lesson": "Bài 8", "q": "Cho tam giác ABC vuông tại A có AB = 3, AC = 4. Độ dài của vectơ AB + AC bằng bao nhiêu?", "opts": ["7.", "5.", "1.", "25."], "k": 1, "why": "Dựng hình chữ nhật ABDC, |AB + AC| = AD = BC = √(3² + 4²) = 5."}, {"g": "c4", "lesson": "Bài 9", "q": "Cho đoạn thẳng AB và điểm M nằm giữa A, B sao cho MA = 3MB. Đẳng thức vectơ nào sau đây đúng?", "opts": ["MA = 3MB.", "MA = -3MB.", "MA = 3AB.", "MB = 3MA."], "k": 1, "why": "M nằm giữa A, B nên MA và MB ngược hướng, lại có độ dài MA = 3MB ⇒ MA = -3MB."}, {"g": "c4", "lesson": "Bài 9", "q": "Cho G là trọng tâm tam giác ABC, I là trung điểm BC. Đẳng thức nào sau đây đúng?", "opts": ["AG = 2GI.", "GA = 2GI.", "AI = 3/2 GA.", "AG = 1/3 AI."], "k": 0, "why": "Trọng tâm G chia AI theo tỉ lệ AG = 2GI và cùng hướng từ A → G → I nên AG = 2GI."}, {"g": "c4", "lesson": "Bài 9", "q": "Cho tam giác ABC có trọng tâm G. Biểu thị vectơ AG theo hai vectơ AB và AC ta được kết quả nào?", "opts": ["AG = 1/2 AB + 1/2 AC.", "AG = 1/3 AB + 1/3 AC.", "AG = 2/3 AB + 2/3 AC.", "AG = 1/3 AB - 1/3 AC."], "k": 1, "why": "AB + AC = 2AI = 3AG ⇒ AG = 1/3 AB + 1/3 AC."}, {"g": "c4", "lesson": "Bài 10", "q": "Trong mặt phẳng Oxy, cho A(-1; 3) và B(3; -5). Tọa độ trung điểm I của đoạn thẳng AB là gì?", "opts": ["(2; -2).", "(1; -1).", "(4; -8).", "(2; -4)."], "k": 1, "why": "xI = (-1 + 3)/2 = 1; yI = (3 - 5)/2 = -1 ⇒ I(1; -1)."}, {"g": "c4", "lesson": "Bài 10", "q": "Trong mặt phẳng Oxy, cho a = (1; -2), b = (3; 4). Tọa độ vectơ c = 3a - 2b là gì?", "opts": ["(-3; -14).", "(3; -14).", "(-3; 2).", "(9; -2)."], "k": 0, "why": "3a = (3; -6), 2b = (6; 8) ⇒ 3a - 2b = (3 - 6; -6 - 8) = (-3; -14)."}, {"g": "c4", "lesson": "Bài 10", "q": "Cho A(1; 2), B(2; 5), C(m; 8). Tìm giá trị của m để ba điểm A, B, C thẳng hàng.", "opts": ["m = 3.", "m = 4.", "m = 5.", "m = 2."], "k": 0, "why": "AB = (1; 3), AC = (m - 1; 6). Để cùng phương thì (m - 1)/1 = 6/3 = 2 ⇒ m = 3."}, {"g": "c4", "lesson": "Bài 11", "q": "Trong mặt phẳng Oxy, cho u = (2; -5) và v = (5; 2). Khẳng định nào sau đây đúng?", "opts": ["u và v cùng phương.", "u và v vuông góc với nhau.", "|u| = 7.", "u · v = 20."], "k": 1, "why": "u · v = 2·5 + (-5)·2 = 10 - 10 = 0 ⇒ u ⊥ v."}, {"g": "c4", "lesson": "Bài 11", "q": "Cho hai vectơ a và b thỏa mãn |a| = 5, |b| = 6 và a · b = 15√3. Góc giữa hai vectơ a và b bằng bao nhiêu độ?", "opts": ["30°.", "45°.", "60°.", "150°."], "k": 0, "why": "cos(a, b) = (15√3) / (5·6) = √3 / 2 ⇒ góc bằng 30°."}, {"g": "c4", "lesson": "Bài 11", "q": "Cho hình vuông ABCD cạnh a. Tích vô hướng AB · AC bằng bao nhiêu?", "opts": ["a².", "a²√2.", "a²/2.", "0."], "k": 0, "why": "AB · AC = a · a√2 · cos 45° = a²."}, {"g": "c5", "lesson": "Bài 12", "q": "Viết số quy tròn của số gần đúng a = 12,4682 biết độ chính xác d = 0,03.", "opts": ["12,47.", "12,5.", "12,468.", "12."], "k": 1, "why": "d = 0,03 ở hàng phần trăm → làm tròn a đến hàng phần chục được 12,5."}, {"g": "c5", "lesson": "Bài 12", "q": "Viết số quy tròn của số gần đúng a = 284750 biết độ chính xác d = 400.", "opts": ["285000.", "284800.", "280000.", "290000."], "k": 0, "why": "d = 400 ở hàng trăm → làm tròn a đến hàng nghìn được 285000."}, {"g": "c5", "lesson": "Bài 12", "q": "Cho số đúng ā = 4,5 ± 0,09. Sai số tương đối của phép đo không vượt quá bao nhiêu phần trăm?", "opts": ["0,2%.", "2%.", "20%.", "0,02%."], "k": 1, "why": "δ ≤ 0,09 / 4,5 = 0,02 = 2%."}, {"g": "c5", "lesson": "Bài 13", "q": "Cho mẫu số liệu: 4; 6; 8; 10; 12; 14. Trung vị Me của mẫu số liệu là bao nhiêu?", "opts": ["8.", "9.", "10.", "8,5."], "k": 1, "why": "n = 6 (chẵn), 2 số chính giữa là 8 và 10 ⇒ Me = (8 + 10)/2 = 9."}, {"g": "c5", "lesson": "Bài 13", "q": "Điểm thi của 9 học sinh lần lượt là: 5; 6; 6; 7; 8; 8; 8; 9; 10. Tứ phân vị thứ ba Q3 bằng bao nhiêu?", "opts": ["7,5.", "8.", "8,5.", "9."], "k": 2, "why": "Q2 = 8 (vị trí thứ 5). Nửa phải là {8; 8; 9; 10} ⇒ Q3 = (8 + 9)/2 = 8,5."}, {"g": "c5", "lesson": "Bài 13", "q": "Một cửa hàng bán giày ghi lại cỡ giày bán được trong ngày: 38 (2 đôi), 39 (5 đôi), 40 (9 đôi), 41 (6 đôi), 42 (3 đôi). Mốt M0 của mẫu số liệu là gì?", "opts": ["9.", "40.", "41.", "39."], "k": 1, "why": "Cỡ giày 40 có tần số bán lớn nhất (9 đôi) nên M0 = 40."}, {"g": "c5", "lesson": "Bài 14", "q": "Cho mẫu số liệu: 11; 14; 18; 22; 29. Khoảng biến thiên R của mẫu số liệu là bao nhiêu?", "opts": ["18.", "15.", "11.", "29."], "k": 0, "why": "R = 29 - 11 = 18."}, {"g": "c5", "lesson": "Bài 14", "q": "Cho mẫu số liệu: 1; 3; 5; 7; 9. Phương sai s² của mẫu số liệu này bằng bao nhiêu?", "opts": ["8.", "4.", "√8.", "10."], "k": 0, "why": "x̄ = 5. s² = [(1-5)² + (3-5)² + 0 + (7-5)² + (9-5)²]/5 = (16+4+4+16)/5 = 8."}, {"g": "c5", "lesson": "Bài 14", "q": "Một mẫu số liệu có Q1 = 20 và Q3 = 32. Giá trị nào sau đây được coi là giá trị ngoại lệ của mẫu?", "opts": ["10.", "35.", "52.", "25."], "k": 2, "why": "ΔQ = 32 - 20 = 12. Ngưỡng trên = 32 + 1,5·12 = 50. Vì 52 > 50 nên 52 là giá trị ngoại lệ."}, {"g": "c5", "lesson": "Bài 14", "q": "Hai lớp 10A và 10B có điểm trung bình môn Toán bằng nhau (7,5), độ lệch chuẩn lần lượt là sA = 0,85 và sB = 1,45. Nhận xét nào đúng?", "opts": ["Điểm môn Toán của lớp 10A đồng đều hơn lớp 10B.", "Điểm môn Toán của lớp 10B đồng đều hơn lớp 10A.", "Hai lớp học đồng đều như nhau.", "Lớp 10B có điểm cao hơn hẳn."], "k": 0, "why": "Độ lệch chuẩn nhỏ hơn (0,85 < 1,45) chứng tỏ mức độ phân tán quanh điểm trung bình ít hơn → đồng đều hơn."}];
+let TF = [{"g": "c4", "lesson": "Bài 7 & 8", "stem": "Cho hình bình hành ABCD tâm O. Xét các khẳng định sau:", "items": [["a) Hai vectơ AB và DC bằng nhau.", true, "Cạnh đối hình bình hành song song, cùng hướng và bằng nhau."], ["b) AB + AD = AC.", true, "Quy tắc hình bình hành."], ["c) AB - AD = BD.", false, "Sai – theo quy tắc hiệu, AB - AD = DB (ngược hướng BD)."], ["d) OA + OB + OC + OD = 0.", true, "Vì O là trung điểm của AC và BD."]]}, {"g": "c4", "lesson": "Bài 9", "stem": "Cho tam giác ABC có M là trung điểm BC và G là trọng tâm. Xét các khẳng định sau:", "items": [["a) AB + AC = 2AM.", true, "Tính chất trung điểm."], ["b) AG = 2/3 AM.", true, "Tính chất trọng tâm."], ["c) GA + GB + GC = 3GM.", false, "Sai – GA + GB + GC = 0."], ["d) Nếu AN = 3AM thì ba điểm A, M, N thẳng hàng.", true, "AN và AM cùng phương nên A, M, N thẳng hàng."]]}, {"g": "c4", "lesson": "Bài 10 & 11", "stem": "Trong mặt phẳng tọa độ Oxy, cho A(1; 0), B(5; 0) và C(1; 3). Xét các khẳng định sau:", "items": [["a) AB = (4; 0) và AC = (0; 3).", true, "Lấy tọa độ điểm cuối trừ điểm đầu."], ["b) AB · AC = 0 nên tam giác ABC vuông tại A.", true, "4·0 + 0·3 = 0 ⇒ AB ⊥ AC."], ["c) Trọng tâm G của tam giác ABC có tọa độ (7/3; 1).", true, "xG = (1+5+1)/3 = 7/3; yG = (0+0+3)/3 = 1."], ["d) Độ dài cạnh BC bằng 7.", false, "Sai – BC = √((1-5)² + (3-0)²) = √(16+9) = 5."]]}, {"g": "c5", "lesson": "Bài 12", "stem": "Cho số gần đúng a = 24,638 với độ chính xác d = 0,04. Xét các khẳng định sau:", "items": [["a) Hàng lớn nhất khác 0 của d là hàng phần trăm.", true, "d = 0,04 có chữ số 4 ở hàng phần trăm."], ["b) Số quy tròn của a là 24,64.", false, "Sai – phải làm tròn đến hàng liền trước hàng phần trăm, tức hàng phần chục: 24,6."], ["c) Số đúng ā nằm trong đoạn [24,598; 24,678].", true, "a - d = 24,598; a + d = 24,678."], ["d) Sai số tương đối của số gần đúng a không vượt quá 0,2%.", true, "0,04 / 24,638 ≈ 0,162% < 0,2%."]]}, {"g": "c5", "lesson": "Bài 13", "stem": "Số quyển sách đọc được trong năm của 8 học sinh là: 4; 5; 7; 7; 9; 11; 12; 17. Xét các khẳng định sau:", "items": [["a) Số trung bình cộng của mẫu số liệu là 9.", true, "(4+5+7+7+9+11+12+17)/8 = 72/8 = 9."], ["b) Trung vị Me của mẫu số liệu là 8.", true, "n = 8, hai số giữa là 7 và 9 ⇒ Me = (7+9)/2 = 8."], ["c) Mốt của mẫu số liệu là 17.", false, "Sai – số 7 xuất hiện 2 lần (nhiều nhất) nên M0 = 7."], ["d) Tứ phân vị thứ nhất Q1 = 6 và tứ phân vị thứ ba Q3 = 11,5.", true, "Nửa trái {4,5,7,7} ⇒ Q1 = 6; nửa phải {9,11,12,17} ⇒ Q3 = 11,5."]]}, {"g": "c5", "lesson": "Bài 14", "stem": "Cho mẫu số liệu: 3; 5; 7; 9; 11 (Q1 = 4, Q3 = 10). Xét các khẳng định sau:", "items": [["a) Khoảng biến thiên R = 8.", true, "R = 11 - 3 = 8."], ["b) Khoảng tứ phân vị ΔQ = 6.", true, "ΔQ = 10 - 4 = 6."], ["c) Phương sai của mẫu số liệu là s² = 8.", true, "x̄ = 7; s² = (16+4+0+4+16)/5 = 8."], ["d) Độ lệch chuẩn của mẫu số liệu bằng 8.", false, "Sai – độ lệch chuẩn s = √8 ≈ 2,83."]]}];
+let currentFilter = "all";
+
+function filteredMC(){ return currentFilter === "all" ? MC : MC.filter(x => x.g === currentFilter); }
+function filteredTF(){ return currentFilter === "all" ? TF : TF.filter(x => x.g === currentFilter); }
+
+function render(){
+  const mcs = filteredMC(), tfs = filteredTF();
+  document.getElementById("mcCount").textContent = mcs.length;
+  document.getElementById("tfCount").textContent = tfs.length;
+  const mcList = document.getElementById("mcList");
+  mcList.innerHTML = "";
+  mcs.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "qcard";
+    div.id = "mc_" + i;
+    div.innerHTML = `
+      <div class="qmeta"><span class="badge">${q.lesson}</span><button class="mini-check" onclick="checkOneMC(${i})">Xem đáp án</button></div>
+      <div class="qtitle">Câu ${i + 1}. ${q.q}</div>
+      <div>${q.opts.map((o, j) => `<label class="option"><input type="radio" name="mc_${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${o}</span></label>`).join("")}</div>
+      <div class="fb" id="mcfb_${i}"></div>`;
+    mcList.appendChild(div);
+  });
+
+  const tfList = document.getElementById("tfList");
+  tfList.innerHTML = "";
+  tfs.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "qcard";
+    div.id = "tf_" + i;
+    div.innerHTML = `
+      <div class="qmeta"><span class="badge">${q.lesson}</span><button class="mini-check" onclick="checkOneTF(${i})">Xem đáp án</button></div>
+      <div class="qtitle">Câu ${i + 1}. ${q.stem}</div>
+      <div>${q.items.map((it, j) => `
+        <div class="tfrow" id="tfrow_${i}_${j}">
+          <div>${it[0]}</div>
+          <div class="tfchoices">
+            <label><input type="radio" name="tf_${i}_${j}" value="true"> Đúng</label>
+            <label><input type="radio" name="tf_${i}_${j}" value="false"> Sai</label>
+          </div>
+        </div>`).join("")}</div>
+      <div class="fb" id="tffb_${i}"></div>`;
+    tfList.appendChild(div);
+  });
+  document.getElementById("summary").style.display = "none";
+}
+
+function checkOneMC(i){
+  const q = filteredMC()[i];
+  const chosen = document.querySelector(`input[name="mc_${i}"]:checked`);
+  document.querySelectorAll(`#mc_${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  const fb = document.getElementById("mcfb_" + i);
+  fb.className = "fb show " + (ok ? "good" : "bad");
+  fb.textContent = (ok ? "✓ Chính xác! " : (chosen ? "✗ Chưa đúng. " : "Chưa chọn đáp án. ") + "Đáp án đúng: " + "ABCD"[q.k] + ". ") + q.why;
+  return ok;
+}
+
+function checkOneTF(i){
+  const q = filteredTF()[i];
+  let right = 0;
+  const lines = [];
+  q.items.forEach((it, j) => {
+    const chosen = document.querySelector(`input[name="tf_${i}_${j}"]:checked`);
+    const row = document.getElementById(`tfrow_${i}_${j}`);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === it[1]){
+      right++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    lines.push(`${"abcd"[j]}) ${it[1] ? "Đúng" : "Sai"} — ${it[2]}`);
+  });
+  const fb = document.getElementById("tffb_" + i);
+  fb.className = "fb show " + (right === 4 ? "good" : "bad");
+  fb.innerHTML = `<strong>Đúng ${right}/4 ý.</strong><br>${lines.join("<br>")}`;
+  return right;
+}
+
+function checkAll(){
+  const mcs = filteredMC(), tfs = filteredTF();
+  let mcOk = 0, tfOk = 0;
+  mcs.forEach((_, i) => { if(checkOneMC(i)) mcOk++; });
+  tfs.forEach((_, i) => { tfOk += checkOneTF(i); });
+  const totalTF = tfs.length * 4;
+  const s = document.getElementById("summary");
+  s.style.display = "block";
+  s.textContent = `Kết quả ôn tập: Phần Trắc nghiệm đúng ${mcOk}/${mcs.length} câu • Phần Đúng/Sai đúng ${tfOk}/${totalTF} ý. Hãy xem phần giải thích ở từng câu để củng cố kiến thức nhé!`;
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function setFilter(f, btn){
+  currentFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function shuffleArr(a){
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+}
+
+function shuffleQuestions(){
+  shuffleArr(MC);
+  shuffleArr(TF);
+  render();
+}
+
+function resetAll(){ render(); }
+render();
+</script>
+</body>
+</html>
