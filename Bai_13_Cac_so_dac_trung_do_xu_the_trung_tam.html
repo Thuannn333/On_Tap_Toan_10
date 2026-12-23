@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 13. Các số đặc trưng đo xu thế trung tâm | Toán 10 KNTT</title>
+<style>
+:root{
+  --navy:#163a6b;--blue:#2563a8;--indigo:#3730a3;--pale:#eaf2fd;--ink:#1e293b;--muted:#58697e;
+  --line:#d6e3f3;--paper:#ffffff;--bg:#f3f7fd;--gold:#fff2c2;--good-bg:#e7f7ee;--good:#166534;
+  --bad-bg:#fef2f2;--bad:#b91c1c;--shadow:0 8px 24px rgba(22,58,107,0.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#2b2d7a,#4b55b5);color:#fff;padding:38px 18px 34px;text-align:center}
+header .top-bar{max-width:1100px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header .back-btn{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35);transition:.18s}
+header .back-btn:hover{background:rgba(255,255,255,0.28)}
+header .tag{display:inline-block;border:1px solid rgba(255,255,255,0.5);border-radius:30px;padding:4px 14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+header h1{max-width:960px;margin:14px auto 8px;font-size:clamp(25px,4vw,38px);line-height:1.22}
+header p{margin:0 auto;max-width:820px;color:#e8f1ff}
+.wrap{max-width:1100px;margin:22px auto;padding:0 18px 54px}
+nav{position:sticky;top:8px;z-index:10;background:rgba(255,255,255,0.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:8px;flex-wrap:wrap;box-shadow:var(--shadow)}
+nav a{color:var(--navy);text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 11px;border-radius:8px;transition:.15s}
+nav a:hover{background:var(--pale)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:20px 0;box-shadow:var(--shadow);scroll-margin-top:86px}
+h2.section{display:flex;align-items:center;gap:12px;color:var(--navy);font-size:22px;margin:0 0 16px}
+.num{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:11px;background:var(--pale);color:var(--blue);font-weight:800;font-size:17px}
+h3{color:#1d4f8a;margin:18px 0 8px;font-size:18px}
+p{margin:8px 0}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:5px 0}
+.key{background:var(--gold);padding:1px 6px;border-radius:5px;font-weight:700;color:#734c00}
+.note{border-left:4px solid var(--blue);background:#eff6ff;padding:12px 15px;border-radius:8px;margin:14px 0}
+.warn{border-left:4px solid #d97706;background:#fffbeb;padding:12px 15px;border-radius:8px;margin:14px 0}
+.formula{background:#f4f8ff;border:1px dashed #7aa8e0;border-radius:10px;padding:12px 16px;text-align:center;font-weight:700;color:var(--navy);margin:12px 0;font-size:16px}
+.vec{display:inline-block;position:relative;font-style:italic;font-weight:700}
+.vec::before{content:"→";position:absolute;top:-0.62em;left:0;right:0;text-align:center;font-style:normal;font-size:0.78em;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:12px 0}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fafcff}
+.card h3{margin:0 0 6px;font-size:16.5px}
+.pill{display:inline-block;background:var(--pale);color:var(--navy);padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--pale);color:var(--navy);font-weight:700}
+tr:nth-child(even) td{background:#fbfdff}
+.table-wrap{overflow-x:auto}
+.qbox{border:1px solid var(--line);border-radius:13px;padding:16px;margin:12px 0;background:#fcfdff}
+.qtitle{font-weight:700;margin-bottom:10px;color:var(--navy)}
+.option{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent;transition:.15s}
+.option:hover{background:#eff5fd}
+.option input{margin-top:4px;accent-color:var(--blue);flex:none}
+.option.correct{background:var(--good-bg);border-color:#86efac;color:var(--good);font-weight:600}
+.option.wrong{background:var(--bad-bg);border-color:#fca5a5;color:var(--bad)}
+.tfrow{padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fff}
+.tfrow.correct{background:var(--good-bg);border-color:#86efac}
+.tfrow.wrong{background:var(--bad-bg);border-color:#fca5a5}
+.tfcontrols{display:flex;gap:18px;margin-top:7px}
+.tfcontrols label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfcontrols input{accent-color:var(--blue)}
+.feedback{display:none;margin-top:9px;padding:9px 12px;border-radius:8px;font-size:14.5px}
+.feedback.show{display:block}
+.feedback.good{background:var(--good-bg);color:var(--good)}
+.feedback.bad{background:var(--bad-bg);color:var(--bad)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:9px;padding:10px 18px;font-weight:700;font-size:14.5px;cursor:pointer;transition:.15s}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--navy)}
+.btn-secondary{background:#e3edf9;color:var(--navy)}
+.btn-secondary:hover{background:#d0e1f5}
+#score{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--pale);border:1px solid #9cc0eb;color:var(--navy);font-weight:700;font-size:16px}
+.lesson-footer-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px}
+.nav-pill{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 3px 10px rgba(22,58,107,0.06)}
+.nav-pill:hover{background:var(--pale);border-color:#8ab4e8}
+footer{text-align:center;color:var(--muted);font-size:13.5px;margin-top:28px}
+@media (max-width:780px){
+  .grid,.grid-3{grid-template-columns:1fr}
+  .panel{padding:18px}
+  h2.section{font-size:19.5px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_10.html">← Về trang chủ</a>
+    <span class="tag">Chương V • Bài 13 • Toán 10 KNTT</span>
+  </div>
+  <h1>Bài 13. Các số đặc trưng đo xu thế trung tâm</h1>
+  <p>Số trung bình cộng (x̄), trung vị (Me), tứ phân vị (Q1, Q2, Q3) và mốt (M0) của mẫu số liệu không ghép nhóm.</p>
+</header>
+
+<div class="wrap">
+  <nav>
+    <a href="#trung-binh-mot">1. Số trung bình & Mốt</a>
+    <a href="#trung-vi-tu-phan-vi">2. Trung vị & Tứ phân vị</a>
+    <a href="#luyen-tap">Luyện tập nhanh</a>
+  </nav>
+
+  <section class="panel" id="trung-binh-mot">
+    <h2 class="section"><span class="num">1</span> Số trung bình cộng và Mốt của mẫu số liệu</h2>
+    
+        <div class="grid">
+          <div class="card">
+            <span class="pill">Số trung bình cộng (x̄)</span>
+            <h3>Đại diện cho giá trị trung bình</h3>
+            <div class="formula">x̄ = (x<sub>1</sub> + x<sub>2</sub> + ... + x<sub>n</sub>) / n</div>
+            <p><strong>Nhược điểm:</strong> Rất nhạy cảm với các giá trị bất thường (quá lớn hoặc quá nhỏ).</p>
+          </div>
+          <div class="card">
+            <span class="pill">Mốt (M<sub>0</sub>)</span>
+            <h3>Giá trị xuất hiện nhiều nhất</h3>
+            <p><strong>Mốt (M<sub>0</sub>)</strong> là giá trị có <strong>tần số lớn nhất</strong> trong bảng số liệu. Một mẫu có thể có một hoặc nhiều mốt (hoặc không có mốt nếu mọi giá trị tần số bằng 1).</p>
+          </div>
+        </div>
+        
+  </section>
+
+  <section class="panel" id="trung-vi-tu-phan-vi">
+    <h2 class="section"><span class="num">2</span> Trung vị (Me) và Tứ phân vị (Q1, Q2, Q3)</h2>
+    
+        <div class="note"><strong>Bước 1 bắt buộc trước khi tìm Trung vị và Tứ phân vị:</strong> Sắp xếp mẫu số liệu theo thứ tự <strong>không giảm (tăng dần)</strong>: x<sub>1</sub> ≤ x<sub>2</sub> ≤ ... ≤ x<sub>n</sub>!</div>
+        <ul>
+          <li><strong>Trung vị (M<sub>e</sub>):</strong>
+            <ul>
+              <li>Nếu <em>n</em> lẻ (n = 2k + 1): M<sub>e</sub> là số chính giữa <strong>x<sub>k+1</sub></strong>.</li>
+              <li>Nếu <em>n</em> chẵn (n = 2k): M<sub>e</sub> là trung bình cộng hai số chính giữa <strong>(x<sub>k</sub> + x<sub>k+1</sub>) / 2</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Tứ phân vị (Q<sub>1</sub>, Q<sub>2</sub>, Q<sub>3</sub>)</strong> chia mẫu đã sắp xếp thành 4 phần bằng nhau:
+            <ul>
+              <li><strong>Q<sub>2</sub> = M<sub>e</sub></strong> (trung vị của cả mẫu).</li>
+              <li><strong>Q<sub>1</sub> (tứ phân vị thứ nhất):</strong> là trung vị của <strong>nửa số liệu bên trái Q<sub>2</sub></strong> (không tính Q<sub>2</sub> nếu n lẻ).</li>
+              <li><strong>Q<sub>3</sub> (tứ phân vị thứ ba):</strong> là trung vị của <strong>nửa số liệu bên phải Q<sub>2</sub></strong> (không tính Q<sub>2</sub> nếu n lẻ).</li>
+            </ul>
+          </li>
+        </ul>
+        <p><em>Ví dụ mẫu 7 số đã sắp xếp:</em> <code>2, 3, 5, 6, 8, 9, 12</code> → Q<sub>2</sub> = <strong>6</strong>; nửa trái <code>2, 3, 5</code> ⇒ Q<sub>1</sub> = <strong>3</strong>; nửa phải <code>8, 9, 12</code> ⇒ Q<sub>3</sub> = <strong>9</strong>.</p>
+        
+  </section>
+
+  <section class="panel" id="luyen-tap">
+    <h2 class="section"><span class="num">✓</span> Luyện tập củng cố cuối bài</h2>
+    <p>Hoàn thành <strong>5 câu trắc nghiệm nhiều lựa chọn</strong> và <strong>1 câu Đúng/Sai (4 ý)</strong> dưới đây rồi bấm <em>Kiểm tra kết quả</em> để tự đánh giá.</p>
+    <h3>Phần I. Trắc nghiệm nhiều lựa chọn</h3>
+    <div id="mcq"></div>
+    <h3>Phần II. Trắc nghiệm Đúng / Sai</h3>
+    <p><strong>Câu 6.</strong> Điểm kiểm tra của 7 học sinh lần lượt là: 6; 8; 7; 9; 8; 10; 8. Xét các khẳng định sau:</p>
+    <div id="tf"></div>
+    <div class="feedback" id="tfFeedback"></div>
+    <div class="actions">
+      <button class="btn-primary" onclick="checkAll()">Kiểm tra kết quả</button>
+      <button class="btn-secondary" onclick="resetAll()">Làm lại</button>
+    </div>
+    <div id="score"></div>
+  </section>
+
+  <div class="lesson-footer-nav">
+    <a class="nav-pill" href="Bai_12_So_gan_dung_va_sai_so.html">← Bài 12. Số gần đúng và sai số</a>
+    <a class="nav-pill" href="Trang_Chu_10.html">⌂ Trang chủ</a>
+    <a class="nav-pill" href="Bai_14_Cac_so_dac_trung_do_do_phan_tan.html">Bài 14. Số đặc trưng đo độ phân tán →</a>
+  </div>
+
+  <footer>Ôn tập kiến thức Toán 10 (Bài 7 – Bài 14) – Bộ sách Kết nối tri thức với cuộc sống</footer>
+</div>
+
+<script>
+const questions = [{"q": "Cho mẫu số liệu: 5; 7; 8; 8; 9; 11. Số trung bình cộng của mẫu số liệu này là bao nhiêu?", "a": ["7.", "8.", "8,5.", "9."], "k": 1, "why": "x̄ = (5 + 7 + 8 + 8 + 9 + 11) / 6 = 48 / 6 = 8."}, {"q": "Mốt của mẫu số liệu: 3; 5; 7; 5; 9; 5; 8; 7 là giá trị nào?", "a": ["3.", "5.", "7.", "8."], "k": 1, "why": "Số 5 xuất hiện 3 lần (nhiều nhất) nên M0 = 5."}, {"q": "Tìm trung vị Me của mẫu số liệu sau: 10; 4; 8; 6; 12.", "a": ["6.", "8.", "10.", "7."], "k": 1, "why": "Sắp xếp tăng dần: 4; 6; 8; 10; 12. Số ở chính giữa là 8."}, {"q": "Cho mẫu số liệu đã sắp xếp: 2; 4; 6; 8; 10; 12; 14; 16. Tứ phân vị thứ nhất Q1 bằng bao nhiêu?", "a": ["4.", "5.", "6.", "13."], "k": 1, "why": "n = 8, nửa bên trái là {2; 4; 6; 8} ⇒ Q1 = (4 + 6)/2 = 5."}, {"q": "Khi mẫu số liệu có một vài giá trị bất thường (quá lớn hoặc quá nhỏ so với phần còn lại), đại lượng nào đại diện cho xu thế trung tâm tốt hơn số trung bình?", "a": ["Trung vị (Me).", "Khoảng biến thiên.", "Phương sai.", "Tổng mẫu."], "k": 0, "why": "Trung vị không bị ảnh hưởng bởi các giá trị ngoại lệ quá lớn hoặc quá nhỏ."}];
+const tfItems = [["a) Mốt của mẫu số liệu là 8.", true, "Đúng – điểm 8 xuất hiện 3 lần (nhiều nhất)."], ["b) Trung vị Me của mẫu số liệu là 9.", false, "Sai – sắp xếp: 6; 7; 8; 8; 8; 9; 10 ⇒ Me = 8."], ["c) Tứ phân vị thứ nhất Q1 = 7 và tứ phân vị thứ ba Q3 = 9.", true, "Đúng – nửa trái {6; 7; 8} cho Q1 = 7; nửa phải {8; 9; 10} cho Q3 = 9."], ["d) Số trung bình cộng của mẫu số liệu là 8.", true, "Đúng – (6 + 7 + 8 + 8 + 8 + 9 + 10)/7 = 56/7 = 8."]];
+
+const mcq = document.getElementById("mcq");
+questions.forEach((q, i) => {
+  const box = document.createElement("div");
+  box.className = "qbox";
+  box.id = "q" + i;
+  box.innerHTML = `<div class="qtitle">Câu ${i + 1}. ${q.q}</div><div>${q.a.map((opt, j) => `<label class="option"><input type="radio" name="q${i}" value="${j}"><span><strong>${"ABCD"[j]}.</strong> ${opt}</span></label>`).join("")}</div><div class="feedback" id="f${i}"></div>`;
+  mcq.appendChild(box);
+});
+
+const tf = document.getElementById("tf");
+tfItems.forEach((item, i) => {
+  const row = document.createElement("div");
+  row.className = "tfrow";
+  row.id = "tf" + i;
+  row.innerHTML = `<div>${item[0]}</div><div class="tfcontrols"><label><input type="radio" name="tf${i}" value="true"> Đúng</label><label><input type="radio" name="tf${i}" value="false"> Sai</label></div>`;
+  tf.appendChild(row);
+});
+
+function sound(ok){
+  try{
+    const C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return;
+    const c = new C(), o = c.createOscillator(), g = c.createGain();
+    o.connect(g); g.connect(c.destination);
+    o.type = "sine";
+    o.frequency.setValueAtTime(ok ? 660 : 230, c.currentTime);
+    if(ok) o.frequency.setValueAtTime(880, c.currentTime + 0.12);
+    g.gain.setValueAtTime(0.001, c.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.11, c.currentTime + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.28);
+    o.start(); o.stop(c.currentTime + 0.29);
+    o.onended = () => c.close();
+  }catch(e){}
+}
+
+function checkQuestion(i){
+  const q = questions[i];
+  const chosen = document.querySelector(`input[name="q${i}"]:checked`);
+  const f = document.getElementById("f" + i);
+  document.querySelectorAll(`#q${i} .option`).forEach((el, j) => {
+    el.classList.remove("correct", "wrong");
+    if(j === q.k) el.classList.add("correct");
+    if(chosen && j === Number(chosen.value) && j !== q.k) el.classList.add("wrong");
+  });
+  const ok = !!chosen && Number(chosen.value) === q.k;
+  f.className = "feedback show " + (ok ? "good" : "bad");
+  f.textContent = ok
+    ? "✓ Chính xác! " + q.why
+    : (chosen ? "✗ Chưa đúng. " : "Bạn chưa chọn đáp án. ") + "Đáp án đúng là " + "ABCD"[q.k] + ". " + q.why;
+  return ok;
+}
+
+function checkTF(){
+  let count = 0;
+  const keys = [];
+  tfItems.forEach((item, i) => {
+    const chosen = document.querySelector(`input[name="tf${i}"]:checked`);
+    const row = document.getElementById("tf" + i);
+    row.classList.remove("correct", "wrong");
+    if(chosen && (chosen.value === "true") === item[1]){
+      count++;
+      row.classList.add("correct");
+    } else {
+      row.classList.add("wrong");
+    }
+    keys.push(`${"abcd"[i]}) ${item[1] ? "Đúng" : "Sai"} (${item[2]})`);
+  });
+  const f = document.getElementById("tfFeedback");
+  f.className = "feedback show " + (count === 4 ? "good" : "bad");
+  f.innerHTML = `<strong>Kết quả phần Đúng/Sai: ${count}/4 ý đúng.</strong><br>${keys.join("<br>")}`;
+  return count;
+}
+
+function checkAll(){
+  let total = 0;
+  questions.forEach((_, i) => { if(checkQuestion(i)) total++; });
+  total += checkTF();
+  const s = document.getElementById("score");
+  s.style.display = "block";
+  s.textContent = `Tổng kết quả: ${total}/9 ý đúng. ` + (total >= 8 ? "Xuất sắc! Bạn đã nắm vững kiến thức bài này." : total >= 5 ? "Khá tốt! Hãy xem lại các câu chưa đúng để nhớ kỹ hơn." : "Hãy đọc lại phần tóm tắt kiến thức bên trên và thử lại nhé.");
+  sound(total >= 7);
+}
+
+function resetAll(){
+  questions.forEach((_, i) => {
+    document.querySelectorAll(`input[name="q${i}"]`).forEach(x => x.checked = false);
+    document.querySelectorAll(`#q${i} .option`).forEach(el => el.classList.remove("correct", "wrong"));
+    const f = document.getElementById("f" + i);
+    f.className = "feedback"; f.textContent = "";
+  });
+  tfItems.forEach((_, i) => {
+    document.querySelectorAll(`input[name="tf${i}"]`).forEach(x => x.checked = false);
+    document.getElementById("tf" + i).classList.remove("correct", "wrong");
+  });
+  const tfF = document.getElementById("tfFeedback");
+  tfF.className = "feedback"; tfF.textContent = "";
+  document.getElementById("score").style.display = "none";
+}
+</script>
+</body>
+</html>
