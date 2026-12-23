@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiểm tra thử Toán 10 (Bài 7–14) – Đề số 1</title>
+<style>
+:root{--navy:#163a6b;--blue:#2563a8;--pale:#eaf2fd;--line:#d6e3f3;--ink:#1e293b;--muted:#58697e;--bg:#f3f7fd;--good-bg:#e7f7ee;--good:#166534;--bad-bg:#fef2f2;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(125deg,#173f78,#3679c7);color:#fff;padding:30px 18px;text-align:center}
+.top-bar{max-width:980px;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.back-btn{color:#fff;text-decoration:none;font-size:13.5px;font-weight:700;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,0.16);border:1px solid rgba(255,255,255,0.35)}
+header h1{margin:6px 0;font-size:clamp(22px,4vw,32px)}
+header p{margin:0;color:#e8f1ff}
+main{max-width:980px;margin:22px auto;padding:0 16px 50px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:18px;box-shadow:0 6px 20px rgba(22,58,107,0.06)}
+.intro{text-align:center;padding:32px 22px}
+.intro h2{color:var(--navy);margin-top:0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0;text-align:left}
+.rule-card{background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.rule-card strong{color:var(--navy);display:block;margin-bottom:4px}
+.strict-box{display:inline-flex;align-items:center;gap:8px;background:#fffbeb;border:1px solid #f5d08a;padding:10px 14px;border-radius:10px;margin:10px 0 18px;font-size:14px;cursor:pointer}
+.strict-box input{accent-color:var(--blue)}
+button{border:0;border-radius:10px;padding:12px 22px;font-weight:700;font-size:15px;cursor:pointer;transition:.15s}
+.primary{background:var(--blue);color:#fff}
+.primary:hover{background:var(--navy)}
+.secondary{background:#e3edf9;color:var(--navy)}
+.hidden{display:none!important}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10;background:rgba(243,247,253,0.96);backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.timer{font-size:21px;font-weight:800;color:var(--navy);background:#fff;border:2px solid var(--line);padding:7px 15px;border-radius:10px;font-variant-numeric:tabular-nums}
+.timer.warning{color:var(--bad);border-color:#f87171;background:#fef2f2}
+.progress{color:var(--muted);font-weight:700;font-size:14.5px}
+h2.section{color:var(--navy);font-size:20px;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--pale)}
+.question{border:1px solid var(--line);border-radius:13px;padding:18px;margin:13px 0;background:#fff}
+.lesson{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue);font-weight:700;margin-bottom:6px}
+.qhead{font-weight:700;margin-bottom:11px;color:var(--ink)}
+.option{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:8px;margin:5px 0;cursor:pointer;border:1px solid transparent}
+.option:hover{background:#eff5fd}
+.option input{margin-top:4px;accent-color:var(--blue);flex:none}
+.tfrow{padding:11px 0;border-top:1px solid #ebf1fa}
+.tfrow:first-of-type{border-top:0}
+.tfchoices{display:flex;gap:18px;margin-top:6px}
+.tfchoices label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+.tfchoices input{accent-color:var(--blue)}
+.short-input{width:100%;max-width:280px;padding:10px 12px;border:1.5px solid #a8c7ec;border-radius:9px;font-size:16px;font-weight:700;color:var(--navy);outline:none}
+.short-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,168,0.12)}
+.result{text-align:center}
+.score{font-size:44px;font-weight:800;color:var(--blue);margin:10px 0}
+.score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.score-box{background:#f7faff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.score-box span{display:block;font-size:13px;color:var(--muted)}
+.score-box strong{font-size:20px;color:var(--navy)}
+.review-item{text-align:left;border:1px solid var(--line);border-radius:12px;padding:15px;margin:11px 0;background:#fcfdff}
+.review-item.ok{border-left:5px solid #16a34a;background:#f4fcf7}
+.review-item.no{border-left:5px solid #dc2626;background:#fff8f8}
+.rev-ans{font-size:14.5px;margin-top:6px}
+.rev-why{font-size:14px;color:var(--muted);margin-top:5px}
+.btn-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:720px){.rules,.score-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-bar">
+    <a class="back-btn" href="Trang_Chu_10.html">← Về trang chủ</a>
+    <a class="back-btn" href="Kiem_tra_thu_Toan_10_De_2.html">Chuyển sang Đề số 2 →</a>
+  </div>
+  <h1>KIỂM TRA THỬ TOÁN 10 – ĐỀ SỐ 1</h1>
+  <p>Chương IV &amp; Chương V (Bài 7 – Bài 14) • Thời gian: 45 phút • Chuẩn cấu trúc GDPT 2018</p>
+</header>
+
+<main>
+  <section class="panel intro" id="startPanel">
+    <h2>Cấu trúc đề kiểm tra Toán 10 chuẩn GDPT 2018 (Bài 7 – Bài 14)</h2>
+    <p>Thời gian làm bài: <strong>45 phút</strong> • Tổng điểm: <strong>10,0 điểm</strong> • Tự động xáo trộn câu hỏi và phương án mỗi lần thi.</p>
+    <div class="rules">
+      <div class="rule-card"><strong>Phần I • Trắc nghiệm (4,0đ)</strong>16 câu nhiều lựa chọn (0,25 điểm / câu đúng).</div>
+      <div class="rule-card"><strong>Phần II • Đúng / Sai (4,0đ)</strong>4 câu (mỗi câu 4 ý). Thang lũy tiến: 1 ý = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ.</div>
+      <div class="rule-card"><strong>Phần III • Trả lời ngắn (2,0đ)</strong>4 câu điền số / giá trị ngắn (0,5 điểm / câu đúng).</div>
+    </div>
+    <div>
+      <label class="strict-box">
+        <input type="checkbox" id="strictMode">
+        <span><strong>Chế độ phòng thi nghiêm túc</strong> (tự động nộp bài nếu chuyển tab / rời cửa sổ trình duyệt)</span>
+      </label>
+    </div>
+    <button class="primary" id="startBtn">Bắt đầu làm bài (45:00)</button>
+  </section>
+
+  <section id="quizPanel" class="hidden">
+    <div class="topbar">
+      <div class="timer" id="timer">45:00</div>
+      <div class="progress" id="progressText">Đã làm: 0 / 24 câu</div>
+      <button class="primary" id="submitBtn">Nộp bài &amp; Chấm điểm</button>
+    </div>
+
+    <div class="panel">
+      <h2 class="section">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn (4,0 điểm)</h2>
+      <div id="mcContainer"></div>
+
+      <h2 class="section">PHẦN II. Câu trắc nghiệm Đúng / Sai (4,0 điểm)</h2>
+      <div id="tfContainer"></div>
+
+      <h2 class="section">PHẦN III. Câu trắc nghiệm Trả lời ngắn (2,0 điểm)</h2>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:0">Nhập số nguyên hoặc số thập phân (dùng dấu phẩy hoặc dấu chấm đều được chấp nhận).</p>
+      <div id="saContainer"></div>
+
+      <div class="btn-row">
+        <button class="primary" onclick="confirmSubmit()">Nộp bài ngay</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel result hidden" id="resultPanel">
+    <h2 style="color:var(--navy);margin-top:0">KẾT QUẢ KIỂM TRA THỬ</h2>
+    <p id="resultMessage" style="color:var(--muted)"></p>
+    <div class="score" id="totalScore">0,00 / 10 điểm</div>
+    <div class="score-grid">
+      <div class="score-box"><span>Phần I (Trắc nghiệm)</span><strong id="mcScore">0/16</strong></div>
+      <div class="score-box"><span>Phần II (Đúng / Sai)</span><strong id="tfScore">0,00 / 4,0đ</strong></div>
+      <div class="score-box"><span>Phần III (Trả lời ngắn)</span><strong id="saScore">0/4</strong></div>
+    </div>
+    <div class="btn-row">
+      <button class="primary" id="newBtn">Làm lại (Xáo đề mới)</button>
+      <button class="secondary" id="exitBtn">Quay lại màn hình bắt đầu</button>
+    </div>
+    <h2 class="section" style="text-align:left;margin-top:28px">Chi tiết đáp án và lời giải</h2>
+    <div id="reviewContainer"></div>
+  </section>
+</main>
+
+<script>
+const BANK = {"mc": [{"lesson": "Bài 7", "q": "Hai vectơ được gọi là cùng phương khi và chỉ khi nào?", "opts": ["Giá của chúng vuông góc nhau.", "Giá của chúng song song hoặc trùng nhau.", "Chúng có cùng độ dài.", "Chúng có chung điểm đầu."], "k": 1, "why": "Định nghĩa hai vectơ cùng phương: giá của chúng song song hoặc trùng nhau."}, {"lesson": "Bài 7", "q": "Cho tam giác ABC đều cạnh 2a. Độ dài của vectơ BC bằng bao nhiêu?", "opts": ["a.", "2a.", "a√3.", "4a."], "k": 1, "why": "|BC| = BC = 2a."}, {"lesson": "Bài 8", "q": "Cho hình bình hành ABCD. Vectơ tổng AB + AD bằng vectơ nào?", "opts": ["BD.", "DB.", "AC.", "CA."], "k": 2, "why": "Theo quy tắc hình bình hành: AB + AD = AC."}, {"lesson": "Bài 8", "q": "Với bốn điểm A, B, C, D bất kì, biểu thức (AB + CD) + (BC + DA) bằng vectơ nào?", "opts": ["0.", "2AC.", "2BD.", "AD."], "k": 0, "why": "(AB + BC) + (CD + DA) = AC + CA = 0."}, {"lesson": "Bài 9", "q": "Cho điểm I là trung điểm của đoạn thẳng AB. Khẳng định nào sau đây sai?", "opts": ["IA + IB = 0.", "AB = 2AI.", "IA = -IB.", "AI = 2AB."], "k": 3, "why": "AI chỉ bằng 1/2 AB chứ không phải 2AB."}, {"lesson": "Bài 9", "q": "Cho tam giác ABC có trọng tâm G. Với điểm M bất kì, vectơ MA + MB + MC bằng vectơ nào?", "opts": ["MG.", "2MG.", "3MG.", "0."], "k": 2, "why": "Tính chất trọng tâm: MA + MB + MC = 3MG."}, {"lesson": "Bài 10", "q": "Trong mặt phẳng Oxy, cho M(3; -4). Độ dài của vectơ OM bằng bao nhiêu?", "opts": ["7.", "5.", "1.", "25."], "k": 1, "why": "|OM| = √(3² + (-4)²) = 5."}, {"lesson": "Bài 10", "q": "Cho hai điểm A(2; 5) và B(-4; 1). Tọa độ trung điểm I của đoạn thẳng AB là gì?", "opts": ["(-1; 3).", "(3; 2).", "(-2; 6).", "(1; -3)."], "k": 0, "why": "I = ((2 - 4)/2; (5 + 1)/2) = (-1; 3)."}, {"lesson": "Bài 10", "q": "Cho a = (1; 3) và b = (-2; 4). Tọa độ của vectơ 2a + b là gì?", "opts": ["(0; 10).", "(-1; 7).", "(4; 2).", "(0; 7)."], "k": 0, "why": "2a + b = (2 - 2; 6 + 4) = (0; 10)."}, {"lesson": "Bài 11", "q": "Cho u = (4; -2) và v = (3; 6). Tích vô hướng u · v bằng bao nhiêu?", "opts": ["0.", "24.", "-24.", "12."], "k": 0, "why": "u · v = 4·3 + (-2)·6 = 12 - 12 = 0."}, {"lesson": "Bài 11", "q": "Cho tam giác vuông cân ABC tại A có AB = AC = a. Tích vô hướng AB · BC bằng bao nhiêu?", "opts": ["a².", "-a².", "0.", "a²√2."], "k": 1, "why": "Góc giữa AB và BC là 135°. AB · BC = a · a√2 · cos 135° = -a²."}, {"lesson": "Bài 12", "q": "Làm tròn số gần đúng a = 8,3749 biết độ chính xác d = 0,05.", "opts": ["8,37.", "8,4.", "8,38.", "8."], "k": 1, "why": "d = 0,05 ở hàng phần trăm → làm tròn a đến hàng phần chục được 8,4."}, {"lesson": "Bài 12", "q": "Một phép đo cho kết quả ā = 250 m ± 5 m. Sai số tương đối không vượt quá bao nhiêu?", "opts": ["0,2%.", "2%.", "5%.", "0,5%."], "k": 1, "why": "δ ≤ 5 / 250 = 0,02 = 2%."}, {"lesson": "Bài 13", "q": "Tìm trung vị của mẫu số liệu: 12; 5; 8; 15; 9; 7.", "opts": ["8.", "8,5.", "9.", "10."], "k": 1, "why": "Sắp xếp: 5; 7; 8; 9; 12; 15 ⇒ Me = (8 + 9)/2 = 8,5."}, {"lesson": "Bài 13", "q": "Cho mẫu số liệu: 2; 3; 3; 4; 5; 5; 5; 7; 9. Mốt của mẫu số liệu là gì?", "opts": ["3.", "5.", "4.", "9."], "k": 1, "why": "Số 5 xuất hiện nhiều nhất (3 lần)."}, {"lesson": "Bài 14", "q": "Cho mẫu số liệu: 4; 6; 8; 10; 12. Độ lệch chuẩn s của mẫu số liệu này bằng bao nhiêu?", "opts": ["8.", "2√2.", "4.", "√10."], "k": 1, "why": "x̄ = 8. s² = (16+4+0+4+16)/5 = 8 ⇒ s = √8 = 2√2."}], "tf": [{"lesson": "Bài 7 & 8", "stem": "Cho hình vuông ABCD cạnh a tâm O. Xét các khẳng định sau:", "items": [["a) |AB| = |AD| = a.", true, "Các cạnh hình vuông đều bằng a."], ["b) AB + AD = AC.", true, "Quy tắc hình bình hành."], ["c) |AC + BD| = 2a.", true, "AC + BD = (AB + BC) + (BA + AD) = BC + AD = 2BC ⇒ |AC + BD| = 2a."], ["d) OA = OC.", false, "Sai – OA và OC ngược hướng nên OA = -OC."]]}, {"lesson": "Bài 10 & 11", "stem": "Trong mặt phẳng Oxy, cho A(2; 1), B(6; 1) và C(2; 4). Xét các khẳng định sau:", "items": [["a) AB = (4; 0) và AC = (0; 3).", true, "Lấy tọa độ điểm cuối trừ điểm đầu."], ["b) Tam giác ABC vuông tại A.", true, "AB · AC = 0."], ["c) Độ dài cạnh BC bằng 5.", true, "BC = √(4² + 3²) = 5."], ["d) Tọa độ trực tâm H của tam giác ABC là (2; 4).", false, "Sai – tam giác vuông tại A nên trực tâm H trùng với A(2; 1)."]]}, {"lesson": "Bài 12 & 13", "stem": "Cho mẫu số liệu về chiều cao (cm) của 7 học sinh: 158; 160; 162; 164; 165; 168; 173. Xét các khẳng định sau:", "items": [["a) Số trung bình cộng của mẫu là 164,29 cm (làm tròn đến hàng phần trăm).", true, "Tổng = 1150; 1150/7 ≈ 164,2857 ≈ 164,29."], ["b) Trung vị Me của mẫu là 164.", true, "Số chính giữa (vị trí thứ 4) là 164."], ["c) Tứ phân vị thứ nhất Q1 = 160 và thứ ba Q3 = 168.", true, "Nửa trái {158, 160, 162} ⇒ Q1 = 160; nửa phải {165, 168, 173} ⇒ Q3 = 168."], ["d) Mẫu số liệu này có mốt duy nhất là 164.", false, "Sai – mỗi giá trị chỉ xuất hiện 1 lần nên mẫu không có mốt."]]}, {"lesson": "Bài 14", "stem": "Từ mẫu số liệu chiều cao 7 học sinh ở trên (min = 158, Q1 = 160, Q3 = 168, max = 173). Xét các khẳng định sau:", "items": [["a) Khoảng biến thiên R = 15.", true, "173 - 158 = 15."], ["b) Khoảng tứ phân vị ΔQ = 8.", true, "168 - 160 = 8."], ["c) Giá trị 185 là một giá trị ngoại lệ của mẫu.", true, "Ngưỡng trên = 168 + 1,5·8 = 180 < 185."], ["d) Nếu cộng thêm 2 cm vào chiều cao mỗi học sinh thì phương sai tăng thêm 4.", false, "Sai – cộng cùng một hằng số vào mọi giá trị không làm thay đổi độ phân tán (phương sai giữ nguyên)."]]}], "sa": [{"lesson": "Bài 10", "q": "Trong mặt phẳng Oxy, cho A(1; 2), B(5; 8), C(3; 5). Tìm hoành độ của trọng tâm G của tam giác ABC.", "accept": ["3"], "display": "3", "why": "xG = (1 + 5 + 3) / 3 = 9 / 3 = 3."}, {"lesson": "Bài 11", "q": "Trong mặt phẳng Oxy, cho hai vectơ a = (2; -3) và b = (m; 4). Tìm giá trị của m để a vuông góc với b.", "accept": ["6"], "display": "6", "why": "a ⊥ b ⇔ 2m + (-3)·4 = 0 ⇔ 2m = 12 ⇔ m = 6."}, {"lesson": "Bài 13", "q": "Tìm trung vị Me của mẫu số liệu sau: 5; 9; 2; 7; 11; 4; 8.", "accept": ["7"], "display": "7", "why": "Sắp xếp: 2; 4; 5; 7; 8; 9; 11. Số chính giữa là 7."}, {"lesson": "Bài 14", "q": "Cho mẫu số liệu: 1; 3; 5; 7; 9. Phương sai s² của mẫu số liệu này bằng bao nhiêu?", "accept": ["8"], "display": "8", "why": "x̄ = 5; s² = (16 + 4 + 0 + 4 + 16)/5 = 40/5 = 8."}]};
+
+const $ = id => document.getElementById(id);
+let current = null, clock = null, secondsLeft = 2700, submitted = false, examStarted = false, strictEnabled = false;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startExam(){
+  strictEnabled = $("strictMode").checked;
+  submitted = false;
+  examStarted = true;
+  secondsLeft = 45 * 60;
+  current = {
+    mc: shuffle(BANK.mc).map((q, idx) => {
+      const opts = shuffle(q.opts.map((text, j) => ({ text, correct: j === q.k })));
+      return { ...q, id: "mc_" + idx, shuffledOpts: opts };
+    }),
+    tf: shuffle(BANK.tf).map((q, idx) => ({ ...q, id: "tf_" + idx })),
+    sa: shuffle(BANK.sa).map((q, idx) => ({ ...q, id: "sa_" + idx }))
+  };
+  renderExam();
+  $("startPanel").classList.add("hidden");
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.remove("hidden");
+  updateTimer();
+  updateProgress();
+  clearInterval(clock);
+  clock = setInterval(() => {
+    secondsLeft--;
+    updateTimer();
+    if(secondsLeft <= 0){
+      clearInterval(clock);
+      submitExam("Đã hết thời gian làm bài 45 phút.");
+    }
+  }, 1000);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderExam(){
+  $("mcContainer").innerHTML = current.mc.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.q}</div>
+      ${q.shuffledOpts.map((o, j) => `
+        <label class="option">
+          <input type="radio" name="${q.id}" value="${j}" onchange="updateProgress()">
+          <span><strong>${"ABCD"[j]}.</strong> ${o.text}</span>
+        </label>`).join("")}
+    </div>`).join("");
+
+  $("tfContainer").innerHTML = current.tf.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.stem}</div>
+      ${q.items.map((it, j) => `
+        <div class="tfrow">
+          <div>${it[0]}</div>
+          <div class="tfchoices">
+            <label><input type="radio" name="${q.id}_${j}" value="true" onchange="updateProgress()"> Đúng</label>
+            <label><input type="radio" name="${q.id}_${j}" value="false" onchange="updateProgress()"> Sai</label>
+          </div>
+        </div>`).join("")}
+    </div>`).join("");
+
+  $("saContainer").innerHTML = current.sa.map((q, i) => `
+    <div class="question">
+      <div class="lesson">${q.lesson}</div>
+      <div class="qhead">Câu ${i + 1}. ${q.q}</div>
+      <input class="short-input" type="text" id="${q.id}" placeholder="Nhập đáp án..." oninput="updateProgress()">
+    </div>`).join("");
+}
+
+function updateTimer(){
+  const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const ss = String(secondsLeft % 60).padStart(2, "0");
+  $("timer").textContent = `${mm}:${ss}`;
+  $("timer").classList.toggle("warning", secondsLeft <= 300);
+}
+
+function updateProgress(){
+  if(!current) return;
+  let done = 0;
+  current.mc.forEach(q => { if(document.querySelector(`input[name="${q.id}"]:checked`)) done++; });
+  current.tf.forEach(q => {
+    let ok = true;
+    for(let j = 0; j < 4; j++) if(!document.querySelector(`input[name="${q.id}_${j}"]:checked`)) ok = false;
+    if(ok) done++;
+  });
+  current.sa.forEach(q => { if(($(q.id)?.value || "").trim() !== "") done++; });
+  $("progressText").textContent = `Đã làm: ${done} / 24 câu`;
+}
+
+function confirmSubmit(){
+  if(confirm("Bạn chắc chắn muốn nộp bài để chấm điểm ngay?")) submitExam("Thí sinh đã chủ động nộp bài.");
+}
+
+function normNum(s){
+  return String(s || "").trim().toLowerCase().replace(",", ".").replace(/\s+/g, "");
+}
+
+function submitExam(reason = "Bài làm đã được nộp."){
+  if(submitted || !current) return;
+  submitted = true;
+  examStarted = false;
+  clearInterval(clock);
+
+  let mcCorrect = 0, tfPoints = 0, tfItemsCorrect = 0, saCorrect = 0;
+  const reviews = [];
+
+  current.mc.forEach((q, i) => {
+    const chosen = document.querySelector(`input[name="${q.id}"]:checked`);
+    const idx = chosen ? Number(chosen.value) : -1;
+    const rightIdx = q.shuffledOpts.findIndex(o => o.correct);
+    const ok = idx === rightIdx;
+    if(ok) mcCorrect++;
+    reviews.push(`
+      <div class="review-item ${ok ? "ok" : "no"}">
+        <div><strong>Phần I – Câu ${i + 1} (${q.lesson}):</strong> ${q.q}</div>
+        <div class="rev-ans">Bạn chọn: <strong>${idx >= 0 ? "ABCD"[idx] + ". " + q.shuffledOpts[idx].text : "Chưa trả lời"}</strong> • Đáp án đúng: <strong>${"ABCD"[rightIdx]}. ${q.shuffledOpts[rightIdx].text}</strong></div>
+        <div class="rev-why">💡 ${q.why}</div>
+      </div>`);
+  });
+
+  const tfTable = [0, 0.1, 0.25, 0.5, 1.0];
+  current.tf.forEach((q, i) => {
+    let cnt = 0;
+    const lines = [];
+    q.items.forEach((it, j) => {
+      const chosen = document.querySelector(`input[name="${q.id}_${j}"]:checked`);
+      const val = chosen ? (chosen.value === "true") : null;
+      const ok = val === it[1];
+      if(ok){ cnt++; tfItemsCorrect++; }
+      lines.push(`${ok ? "✓" : "✗"} ${it[0]} → <strong>Đáp án: ${it[1] ? "Đúng" : "Sai"}</strong> (${it[2]})`);
+    });
+    const pts = tfTable[cnt];
+    tfPoints += pts;
+    reviews.push(`
+      <div class="review-item ${cnt === 4 ? "ok" : "no"}">
+        <div><strong>Phần II – Câu ${i + 1} (${q.lesson}) — Đúng ${cnt}/4 ý (+${pts.toFixed(2).replace(".", ",")}đ):</strong> ${q.stem}</div>
+        <div class="rev-ans">${lines.join("<br>")}</div>
+      </div>`);
+  });
+
+  current.sa.forEach((q, i) => {
+    const raw = ($(q.id)?.value || "").trim();
+    const userVal = normNum(raw);
+    const accepted = q.accept.map(normNum);
+    const ok = accepted.includes(userVal);
+    if(ok) saCorrect++;
+    reviews.push(`
+      <div class="review-item ${ok ? "ok" : "no"}">
+        <div><strong>Phần III – Câu ${i + 1} (${q.lesson}):</strong> ${q.q}</div>
+        <div class="rev-ans">Bạn nhập: <strong>${raw || "Chưa trả lời"}</strong> • Đáp án đúng: <strong>${q.display}</strong></div>
+        <div class="rev-why">💡 ${q.why}</div>
+      </div>`);
+  });
+
+  const total = mcCorrect * 0.25 + tfPoints + saCorrect * 0.5;
+  $("quizPanel").classList.add("hidden");
+  $("resultPanel").classList.remove("hidden");
+  $("resultMessage").textContent = reason + " Dưới đây là điểm số và lời giải chi tiết từng câu.";
+  $("totalScore").textContent = `${total.toFixed(2).replace(".", ",")} / 10 điểm`;
+  $("mcScore").textContent = `${mcCorrect}/16 (${(mcCorrect * 0.25).toFixed(2).replace(".", ",")}đ)`;
+  $("tfScore").textContent = `${tfItemsCorrect}/16 ý (${tfPoints.toFixed(2).replace(".", ",")}đ)`;
+  $("saScore").textContent = `${saCorrect}/4 (${(saCorrect * 0.5).toFixed(2).replace(".", ",")}đ)`;
+  $("reviewContainer").innerHTML = reviews.join("");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+$("startBtn").addEventListener("click", startExam);
+$("submitBtn").addEventListener("click", confirmSubmit);
+$("newBtn").addEventListener("click", startExam);
+$("exitBtn").addEventListener("click", () => {
+  clearInterval(clock);
+  examStarted = false;
+  $("resultPanel").classList.add("hidden");
+  $("quizPanel").classList.add("hidden");
+  $("startPanel").classList.remove("hidden");
+});
+
+document.addEventListener("visibilitychange", () => {
+  if(examStarted && strictEnabled && document.visibilityState === "hidden"){
+    submitExam("Chế độ phòng thi: phát hiện chuyển tab hoặc thu nhỏ trình duyệt.");
+  }
+});
+</script>
+</body>
+</html>
